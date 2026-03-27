@@ -1,0 +1,100 @@
+<div style=" margin-bottom: 24px;">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title style="display: flex; align-items: center; justify-content: space-between;">
+                 
+                <button [routerLink]="['/dashboard/orders']" mat-icon-button ><mat-icon>arrow_back</mat-icon></button>
+                
+                <span>Detalle de Orden #{{orden().id}}</span>
+
+                <span [style.background]="orden().estadoPago === 'Aprobado' ? '#e8f5e9' : '#fff3e0'"
+                    [style.color]="orden().estadoPago === 'Aprobado' ? '#2e7d32' : '#ef6c00'"
+                    style="padding: 4px 12px; border-radius: 16px; font-weight: 500; font-size: 14px;">
+                    {{orden().estadoPago}}
+                </span>
+                
+            </mat-card-title>
+        </mat-card-header>
+        <mat-card-content></mat-card-content>
+    </mat-card>
+   
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1.2fr; gap: 24px;">
+    
+    <section style="display: flex; flex-direction: column; gap: 24px;">
+        
+        <mat-card>
+            <mat-card-header style="margin-bottom: 16px;">
+                <mat-card-title>Información del Cliente</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div>
+                        <p>Nombre Completo</p>
+                        <p>{{orden().usuario.nombre}}</p>
+                    </div>
+                    <div>
+                        <p>Correo Electrónico</p>
+                        <p>{{orden().usuario.email}}</p>
+                    </div>
+                    <div>
+                        <p>Teléfono</p>
+                        <p>{{orden().usuario.telefono}}</p>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card>
+            <mat-card-header style="margin-bottom: 16px;">
+                <mat-card-title>Detalles del Pago</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <p>Método de Pago</p>
+                        <p>{{orden().metodoPago}}</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <p>Total Pagado</p>
+                        <p>
+                            ${{orden().total | number:'1.2-2'}}
+                        </p>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+    </section>
+
+    <section>
+        <mat-card style="height: 100%;">
+            <mat-card-header style="margin-bottom: 16px;">
+                <mat-card-title>Boletos Adquiridos ({{orden().boletos.length}})</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <div style="margin-bottom: 20px; padding: 12px; background: var(--mat-sys-surface-container-low); border-radius: 8px;">
+                    <p>Rifa: {{orden().rifa.nombre}}</p>
+                    <p>Premio: {{orden().rifa.premio}}</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px;">
+                    @for (numero of orden().boletos; track numero) {
+                        <div style="aspect-ratio: 1; display: flex; align-items: center; justify-content: center; 
+                                    background: var(--mat-sys-primary); color: var(--mat-sys-on-primary); border-radius: 8px; font-weight: bold;
+                                    box-shadow: 0 2px 4px rgba(0,0,0,0.1); border: 1px dashed rgba(255,255,255,0.5);">
+                            {{numero}}
+                        </div>
+                    }
+                </div>
+
+                <mat-divider style="margin: 24px 0;"></mat-divider>
+                
+                <button matButton="filled" color="primary" style="width: 100%;">
+                    <mat-icon>print</mat-icon> Imprimir Comprobante
+                </button>
+            </mat-card-content>
+        </mat-card>
+    </section>
+</div>

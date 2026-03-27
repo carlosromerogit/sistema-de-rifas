@@ -1,0 +1,102 @@
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 32px;">
+    <mat-card style="border-top: 4px solid #3f51b5;">
+        <mat-card-content style="padding: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <p style="margin: 0; font-size: 14px;">Ingresos Totales</p>
+                    <h2 style="font-size: 24px; margin: 8px 0;">$45,280.00</h2>
+                    <span style="color: #2e7d32; font-size: 12px; font-weight: 500;">↑ 12% vs mes anterior</span>
+                </div>
+                <mat-icon style="color: #3f51b5; font-size: 32px; width: 32px; height: 32px;">payments</mat-icon>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card style="border-top: 4px solid #2e7d32;">
+        <mat-card-content style="padding: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <p style="margin: 0; font-size: 14px;">Tickets Vendidos</p>
+                    <h2 style="font-size: 24px; margin: 8px 0;">1,850</h2>
+                    <span style="color: #2e7d32; font-size: 12px; font-weight: 500;">Hoy: +42 boletos</span>
+                </div>
+                <mat-icon style="color: #2e7d32; font-size: 32px; width: 32px; height: 32px;">confirmation_number</mat-icon>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card style="border-top: 4px solid #f57c00;">
+        <mat-card-content style="padding: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <p style="margin: 0; font-size: 14px;">Usuarios Registrados</p>
+                    <h2 style="font-size: 24px; margin: 8px 0;">842</h2>
+                    <span style="color: #3f51b5; font-size: 12px; font-weight: 500;">80% Verificados</span>
+                </div>
+                <mat-icon style="color: #f57c00; font-size: 32px; width: 32px; height: 32px;">group</mat-icon>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card style="border-top: 4px solid #d32f2f;">
+        <mat-card-content style="padding: 16px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <p style="margin: 0; font-size: 14px;">Rifas Finalizando</p>
+                    <h2 style="font-size: 24px; margin: 8px 0;">3</h2>
+                    <span style="color: #d32f2f; font-size: 12px; font-weight: 500;">Vencen esta semana</span>
+                </div>
+                <mat-icon style="color: #d32f2f; font-size: 32px; width: 32px; height: 32px;">timer</mat-icon>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>
+
+<div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+    
+    <section style="display: flex; flex-direction: column; gap: 24px;">
+        <mat-card>
+            <mat-card-header style="display: flex; justify-content: space-between; align-items: center;">
+                <mat-card-title>Últimas Ventas (Global)</mat-card-title>
+                <button mat-button color="primary">Ver todas</button>
+            </mat-card-header>
+            <mat-card-content>
+                <table mat-table [dataSource]="ultimasVentas()" style="width: 100%;">
+                    </table>
+            </mat-card-content>
+        </mat-card>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 24px;">
+        <mat-card>
+            <mat-card-header><mat-card-title>Próximos Sorteos</mat-card-title></mat-card-header>
+            <mat-card-content style="margin-top: 16px;">
+                @for (rifa of proximas(); track rifa.id) {
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <div>
+                            <p style="font-weight: 600; margin: 0;">{{rifa.nombre}}</p>
+                            <p style="font-size: 12px; margin: 0;">Faltan {{rifa.dias}} días</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="font-weight: 600; color: #3f51b5; margin: 0;">{{rifa.porcentaje}}%</p>
+                            <p style="font-size: 10px; margin: 0;">Llenado</p>
+                        </div>
+                    </div>
+                    <mat-divider style="margin-bottom: 12px;"></mat-divider>
+                }
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card style="background: #f8f9fa;">
+            <mat-card-header><mat-card-title>Acceso Directo</mat-card-title></mat-card-header>
+            <mat-card-content style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;">
+                <button mat-stroked-button color="primary" style="height: 60px;">
+                    <mat-icon>add_circle</mat-icon> Crear Rifa
+                </button>
+                <button mat-stroked-button style="height: 60px;">
+                    <mat-icon>cloud_download</mat-icon> Reportes
+                </button>
+            </mat-card-content>
+        </mat-card>
+    </section>
+</div>

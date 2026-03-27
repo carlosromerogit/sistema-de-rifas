@@ -1,0 +1,27 @@
+mat-drawer-container {
+  width: auto;
+  height: 100vh;
+  background: var(--mat-sys-surface-container);
+}
+
+mat-drawer {
+    width: 240px;
+    background: var(--mat-sys-surface-container-low);
+    border-radius: 0px;
+}
+
+mat-toolbar{
+    background: var(--mat-sys-surface-container);
+}
+
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+// a[mat-list-item]:hover{
+//     background-color: var(--mat-sys-surface-container);
+// }
+
+// a[mat-list-item]:active{
+//     background-color: var(--mat-sys-surface-container-highest);
+// }

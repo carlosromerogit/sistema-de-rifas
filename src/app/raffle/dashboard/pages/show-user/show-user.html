@@ -1,0 +1,127 @@
+<mat-card style="margin-bottom: 24px;">
+    <mat-card-header style="display: flex; align-items: center; width: 100%;">
+        <button matIconButton>
+            <mat-icon [routerLink]="['/dashboard/users']">
+                arrow_back
+            </mat-icon>
+        </button>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 40px; height: 40px; background: #3f51b5; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold;">
+                {{ usuario().nombre.charAt(0) }}
+            </div>
+            <div>
+                <mat-card-title>{{ usuario().nombre }}</mat-card-title>
+                <mat-card-subtitle>{{ usuario().email }}</mat-card-subtitle>
+            </div>
+        </div>
+        <!-- <div style="display: flex; gap: 10px;">
+            <button mat-stroked-button color="warn">
+                <mat-icon>block</mat-icon> Suspender
+            </button>
+            <button mat-flat-button color="primary">
+                <mat-icon>edit</mat-icon> Editar Perfil
+            </button>
+        </div> -->
+    </mat-card-header>
+    <mat-card-content></mat-card-content>
+</mat-card>
+
+<div style="display: grid; grid-template-columns: 1fr 2.5fr; gap: 24px;">
+    
+    <section style="display: flex; flex-direction: column; gap: 24px;">
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>Información General</mat-card-title>
+            </mat-card-header>
+            <mat-card-content style="display: flex; flex-direction: column; gap: 16px; margin-top: 16px;">
+                <div>
+                    <span style="font-size: 12px; display: block;">Teléfono</span>
+                    <span style="font-weight: 500;">{{ usuario().telefono }}</span>
+                </div>
+                <div>
+                    <span style="font-size: 12px; display: block;">Miembro desde</span>
+                    <span style="font-weight: 500;">{{ usuario().fechaRegistro }}</span>
+                </div>
+                <div>
+                    <span style="font-size: 12px; display: block;">Rol de Usuario</span>
+                    <span style="font-weight: 500;">{{ usuario().rol }}</span>
+                </div>
+                <mat-divider></mat-divider>
+                <div style="text-align: center; padding: 10px 0;">
+                    <span style="font-size: 28px; font-weight: bold; color: #2e7d32; display: block; margin-bottom: 8px;" >
+                        ${{ usuario().totalInvertido | number:'1.2-2' }}
+                    </span>
+                    <span style="font-size: 12px;">Inversión Total en Rifas</span>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </section>
+
+    <section>
+        <mat-card>
+            <mat-card-header style="margin-bottom: 16px;">
+                <mat-card-title>Historial de Participación</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <table mat-table [dataSource]="historialCompras()" style="width: 100%;">
+                    
+                    <ng-container matColumnDef="orden">
+                        <th mat-header-cell *matHeaderCellDef> Orden </th>
+                        <td mat-cell *matCellDef="let comp"> {{comp.orden}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="rifa">
+                        <th mat-header-cell *matHeaderCellDef> Rifa </th>
+                        <td mat-cell *matCellDef="let comp"> {{comp.rifa}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="fecha">
+                        <th mat-header-cell *matHeaderCellDef> Fecha </th>
+                        <td mat-cell *matCellDef="let comp"> {{comp.fecha}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="cantidad">
+                        <th mat-header-cell *matHeaderCellDef> Boletos </th>
+                        <td mat-cell *matCellDef="let comp"> {{comp.cantidad}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="total">
+                        <th mat-header-cell *matHeaderCellDef> Monto </th>
+                        <td mat-cell *matCellDef="let comp"> ${{comp.total | number:'1.2-2'}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="status">
+                        <th mat-header-cell *matHeaderCellDef> Estado </th>
+                        <td mat-cell *matCellDef="let comp">
+                            <span [style.color]="comp.status === 'Completado' ? '#2e7d32' : '#d32f2f'">
+                                {{comp.status}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="actions">
+                        <th mat-header-cell *matHeaderCellDef> Acciones </th>
+                        <td mat-cell *matCellDef="let element">
+                            <button mat-icon-button [matMenuTriggerFor]="menu">
+                                <mat-icon>more_vert</mat-icon>
+                            </button>
+                            <mat-menu #menu="matMenu">
+                                <button [routerLink]="['/dashboard/orders/1']" mat-menu-item>
+                                    <mat-icon>visibility</mat-icon>
+                                    <span>Ver</span>
+                                </button>
+                                <button mat-menu-item>
+                                    <mat-icon>edit</mat-icon>
+                                    <span>Editar</span>
+                                </button>
+                            </mat-menu>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="columnasHistorial"></tr>
+                    <tr mat-row *matRowDef="let row; columns: columnasHistorial;"></tr>
+                </table>
+            </mat-card-content>
+        </mat-card>
+    </section>
+</div>

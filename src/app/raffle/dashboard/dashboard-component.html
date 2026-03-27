@@ -1,0 +1,99 @@
+<div style="display: flex; min-height: 100vh;">
+    <div style="width: 80px; background-color: var(--mat-sys-surface-container-lowest); flex-shrink: 0;">
+        <mat-nav-list >
+            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <button (click)="drawer.open()" matMiniFab style="color: var(--mat-sys-on-surface); background-color: var(--mat-sys-surface-container-lowest); box-shadow: none;" >
+                    <mat-icon>dashboard</mat-icon>
+                    </button>
+                <span style="font-weight: 500; color: var(--mat-sys-on-surface);">General</span>   
+            </div>
+                        <div style="padding: 8px;"></div>
+
+            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <button (click)="selectedMenu.set('raffles')" (click)="drawer.open()" matMiniFab style="color: var(--mat-sys-on-surface); background-color: var(--mat-sys-surface-container-lowest); box-shadow: none;" >
+                    <mat-icon>local_activity</mat-icon>
+                    </button>
+                <span style="font-weight: 500; color: var(--mat-sys-on-surface);">Rifas</span>   
+            </div>
+            <div style="padding: 8px;"></div>
+            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <button (click)="selectedMenu.set('sales')" (click)="drawer.open()" matMiniFab style="color: var(--mat-sys-on-surface); background-color: var(--mat-sys-surface-container-lowest); box-shadow: none;" >
+                    <mat-icon>price_change</mat-icon>
+                    </button>
+                <span style="font-weight: 500; color: var(--mat-sys-on-surface);">Ventas</span>   
+            </div>
+            <div style="padding: 8px;"></div>
+                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <button [routerLink]="['/dashboard/users']" (click)="selectedMenu.set('users')" (click)="drawer.open()" matMiniFab style="color: var(--mat-sys-on-surface); background-color: var(--mat-sys-surface-container-lowest); box-shadow: none;" >
+                    <mat-icon>group</mat-icon>
+                    </button>
+                    <span style="font-weight: 500; color: var(--mat-sys-on-surface);">Usuarios</span>   
+                </div>
+        </mat-nav-list>
+    </div>
+<div style="flex-grow: 1;">
+
+<mat-drawer-container class="example-container">
+  <mat-drawer #drawer mode="side" opened style="padding: 64px 8px 16px 8px;">
+
+
+        @switch (this.selectedMenu()) {
+            @case ('raffles') {
+                <mat-nav-list>
+                    <a mat-list-item [routerLink]="['/dashboard']">
+                        <mat-icon matListItemIcon>arrow_right</mat-icon>
+                        <span matListItemTitle>Todas las Rifas</span>
+                    </a>
+                    <a mat-list-item [routerLink]="['/dashboard/create']">
+                        <mat-icon matListItemIcon>arrow_right</mat-icon>
+                        <span matListItemTitle>Crear Nueva Rifa</span>
+                    </a>
+                </mat-nav-list>
+            }
+            @case ('sales') {
+                         <mat-nav-list>
+                    <a mat-list-item [routerLink]="['/dashboard/orders']">
+                        <mat-icon matListItemIcon>arrow_right</mat-icon>
+                        <span matListItemTitle>Órdenes de compra</span>
+                    </a>
+                </mat-nav-list>
+            }
+            @case ('users') {
+                <mat-nav-list>
+                    <a mat-list-item>
+                        <mat-icon matListItemIcon>arrow_right</mat-icon>
+                        <span matListItemTitle>Listado de Usuarios</span>
+                    </a>
+                    <a mat-list-item>
+                        <mat-icon matListItemIcon>arrow_right</mat-icon>
+                        <span matListItemTitle>Promotores</span>
+                    </a>
+                </mat-nav-list>
+            }
+        }
+
+  </mat-drawer>
+
+  <mat-drawer-content style="flex-grow: 1;">
+        <div>
+           <mat-toolbar style="margin-bottom: 24px;">
+            <button matIconButton class="example-icon" aria-label="Example icon-button with menu icon" (click)="drawer.toggle()">
+                <mat-icon>menu</mat-icon>
+            </button>
+            <span>Raffle Tickets</span>
+            <span class="example-spacer"></span>
+            <button matIconButton class="example-icon favorite-icon" aria-label="Example icon-button with heart icon">
+                <mat-icon>favorite</mat-icon>
+            </button>
+            <button matIconButton class="example-icon" aria-label="Example icon-button with share icon">
+                <mat-icon>share</mat-icon>
+            </button>
+            </mat-toolbar>
+            <main style="padding:16px; max-width: 1200px; margin: auto;">
+                <router-outlet></router-outlet>
+            </main>
+        </div>
+  </mat-drawer-content>
+</mat-drawer-container>
+    </div>
+</div>

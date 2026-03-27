@@ -1,0 +1,93 @@
+    <mat-card style="margin-bottom: 24px;">
+        <mat-card-header style="display: flex;justify-content: space-between; align-items: center;">
+                <mat-card-title style="display: flex; align-items: center;">
+                    <button [routerLink]="['/dashboard']" matIconButton><mat-icon>arrow_back</mat-icon></button>
+                
+                    {{ rifa().nombre }}
+                </mat-card-title>
+
+                <button matButton="tonal" color="primary">
+                    <mat-icon>edit</mat-icon> Editar Rifa
+                </button>
+        </mat-card-header>
+        <mat-card-content></mat-card-content>
+</mat-card>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 24px;">
+    <mat-card style="text-align: center; border-bottom: 4px solid #3f51b5;">
+        <mat-card-content style="padding: 16px;">
+            <p style="margin: 0;">Progreso de Ventas</p>
+            <h2 style="font-size: 28px; margin: 8px 0;">{{ (rifa().vendidos / rifa().totalBoletos) | percent }}</h2>
+            <mat-progress-bar mode="determinate" [value]="(rifa().vendidos / rifa().totalBoletos) * 100"></mat-progress-bar>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card style="text-align: center; border-bottom: 4px solid #2e7d32;">
+        <mat-card-content style="padding: 16px;">
+            <p style="margin: 0;">Total Recaudado</p>
+            <h2 style="font-size: 28px; margin: 8px 0; color: #2e7d32;">${{ rifa().recaudado | number:'1.2-2' }}</h2>
+            <p style="font-size: 12px; margin: 0;">{{ rifa().vendidos }} boletos pagados</p>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card style="text-align: center; border-bottom: 4px solid #f57c00;">
+        <mat-card-content style="padding: 16px;">
+            <p style="margin: 0;">Días Restantes</p>
+            <h2 style="font-size: 28px; margin: 8px 0;">45</h2>
+            <p style="font-size: 12px; margin: 0;">Sorteo: {{ rifa().fechaSorteo }}</p>
+        </mat-card-content>
+    </mat-card>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 2fr; gap: 24px;">
+    
+    <section style="display: flex; flex-direction: column; gap: 24px;">
+        <mat-card>
+            <mat-card-header><mat-card-title>Detalles del Premio</mat-card-title></mat-card-header>
+            <mat-card-content style="margin-top: 16px;">
+                <p style="font-weight: 500; margin-bottom: 4px;">{{ rifa().premio }}</p>
+                <p style="font-size: 14px;">{{ rifa().descripcion }}</p>
+                <mat-divider style="margin: 16px 0;"></mat-divider>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Precio Ticket:</span>
+                    <span style="font-weight: 600;">${{ rifa().precioBoleto }}</span>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </section>
+
+    <section>
+        <mat-card>
+            <mat-card-header style="margin-bottom: 16px;">
+                <mat-card-title>Últimos Participantes</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <table mat-table [dataSource]="ultimosMovimientos()" style="width: 100%;">
+                    <ng-container matColumnDef="boleto">
+                        <th mat-header-cell *matHeaderCellDef> No. Boleto </th>
+                        <td mat-cell *matCellDef="let m"> <b>#{{m.boleto}}</b> </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="usuario">
+                        <th mat-header-cell *matHeaderCellDef> Usuario </th>
+                        <td mat-cell *matCellDef="let m"> {{m.usuario}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="fecha">
+                        <th mat-header-cell *matHeaderCellDef> Fecha </th>
+                        <td mat-cell *matCellDef="let m"> {{m.fecha}} </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="monto">
+                        <th mat-header-cell *matHeaderCellDef> Monto </th>
+                        <td mat-cell *matCellDef="let m"> ${{m.monto | number:'1.2-2'}} </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="columnasParticipantes"></tr>
+                    <tr mat-row *matRowDef="let row; columns: columnasParticipantes;"></tr>
+                </table>
+                <button mat-button color="primary" style="width: 100%; margin-top: 16px;">Ver todos los participantes</button>
+            </mat-card-content>
+        </mat-card>
+    </section>
+</div>
